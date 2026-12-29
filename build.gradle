@@ -1,0 +1,28 @@
+plugins {
+    id 'fabric-loom' version '1.10-SNAPSHOT'
+}
+
+version = '1.0.0'
+group = 'amigos.wathe'
+base { archivesName = 'wathe-amigos' }
+
+repositories {
+    flatDir { dirs 'libs' }
+    maven { url = 'https://maven.ladysnake.org/releases' }
+    maven { url = 'https://maven.maxhenkel.de/repository/public' }
+}
+
+dependencies {
+    minecraft 'com.mojang:minecraft:1.21.1'
+    mappings 'net.fabricmc:yarn:1.21.1+build.3:v2'
+    modImplementation 'net.fabricmc:fabric-loader:0.16.10'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.116.7+1.21.1'
+
+    modCompileOnly 'local:wathe:1.4.1'
+    modCompileOnly 'org.ladysnake.cardinal-components-api:cardinal-components-base:6.1.1'
+    modCompileOnly 'org.ladysnake.cardinal-components-api:cardinal-components-world:6.1.1'
+    modCompileOnly 'org.ladysnake.cardinal-components-api:cardinal-components-entity:6.1.1'
+    compileOnly 'de.maxhenkel.voicechat:voicechat-api:2.6.0'
+}
+
+tasks.withType(JavaCompile).configureEach { options.release = 21 }

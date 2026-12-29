@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "wathe_amigos",
+  "version": "1.0.0",
+  "name": "Wathe Amigos",
+  "description": "Telefono y cambio de skin para Wathe.",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["amigos.wathe.Amigos"],
+    "client": ["amigos.wathe.client.AmigosClient"],
+    "voicechat": ["amigos.wathe.Llamadas"]
+  },
+  "mixins": ["wathe_amigos.mixins.json"],
+  "depends": {
+    "minecraft": "~1.21.1",
+    "fabric-api": "*",
+    "wathe": "*",
+    "voicechat": "*"
+  }
+}
